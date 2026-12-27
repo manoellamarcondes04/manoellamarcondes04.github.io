@@ -59,7 +59,7 @@ const cena=()=>{
  $('span',abrir).style.marginTop='8px';
  const fim=ab.offsetHeight-h*.1;
  menu.classList.toggle('passou',y>fim);
- const topo=64,escuro=y<fim||$$('.noite').some(n=>{const b=n.getBoundingClientRect();return b.top<topo/2&&b.bottom>topo/2});
+ const topo=menu.offsetHeight,escuro=y<fim||$$('.noite').some(n=>{const b=n.getBoundingClientRect();return b.top<topo/2&&b.bottom>topo/2});
  menu.classList.toggle('claro',escuro);
 };
 let pedido=0;const pede=()=>{if(!pedido)pedido=requestAnimationFrame(()=>{pedido=0;cena()})};
