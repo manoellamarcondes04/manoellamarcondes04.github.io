@@ -301,3 +301,16 @@ section{padding-top:clamp(62px,8.2vw,124px);padding-bottom:clamp(72px,9.6vw,144p
 }
 @media(orientation:landscape) and (max-height:500px) and (min-width:800px){.menu .marca{display:block}.menu nav{flex:none;justify-content:flex-end;gap:clamp(14px,2.2vw,26px)}}
 .pedir{margin-bottom:env(safe-area-inset-bottom)}
+
+/* celular: o topo da capa e do vídeo nasce da mesma cor da faixa do relógio, sem linha de corte */
+@media(hover:none){
+ :root{--fusao:linear-gradient(var(--revelacao) 0,rgb(15 16 21/.9) 22px,rgb(15 16 21/.66) 62px,rgb(15 16 21/.36) 108px,rgb(15 16 21/.13) 156px,rgb(15 16 21/0) 205px)}
+ .capa::after{background:var(--fusao),linear-gradient(rgb(0 0 0/var(--escuro,0)) 0 0),linear-gradient(#0000 58%,#000a)}
+ .lente::before{height:205px;background:var(--fusao)}
+}
+@media(hover:none) and (max-width:760px) and (orientation:portrait){
+ .capa::after{background:var(--fusao),linear-gradient(rgb(0 0 0/var(--escuro,0)) 0 0),linear-gradient(#0000 50%,var(--revelacao) 85%)}
+}
+@media(hover:none) and (orientation:landscape) and (max-height:500px){
+ :root{--fusao:linear-gradient(var(--revelacao) 0,rgb(15 16 21/.7) 26px,rgb(15 16 21/.3) 62px,rgb(15 16 21/0) 105px)}
+}
