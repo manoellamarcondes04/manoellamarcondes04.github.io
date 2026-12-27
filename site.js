@@ -123,19 +123,15 @@ FOTOS.forEach(criaFoto);
 luz.onclick=()=>{const on=sf.classList.toggle('aceso');luz.setAttribute('aria-pressed',on);luz.textContent=on?'Apagar a luz':'Acender a luz';}}
 
 /* ---- rolo de casamentos ---- */
-const tira=$('.tira'),rolo=$('.rolo');let puxou=false;
+const tira=$('.tira'),rolo=$('.rolo');
 const criaCasamento=o=>{const el=cria('button','fotograma',`<img src="${o.video||o.gif?`previa/${o.id}.jpg`:o.src||`img/${o.id}-p.webp`}" alt="${o.nome||'Noivos no ensaio de casamento'}" loading="lazy">`+(o.video?`<span>${o.nome}</span>`:'')+(o.video||o.gif?TOCA:''));
- el.dataset.f=o.id;el.style.setProperty('--a',o.a);tira.append(el);o.el=el;el.onclick=()=>{if(!puxou)abre(CASAMENTOS,o)};
+ el.dataset.f=o.id;el.style.setProperty('--a',o.a);tira.append(el);o.el=el;el.onclick=()=>abre(CASAMENTOS,o);
  if(o.video||o.gif)liga(el,el,o.id);el.draggable=false;};CASAMENTOS.forEach(criaCasamento);
 const anda=d=>rolo.scrollBy({left:d*rolo.clientWidth*.6,behavior:calmo?'auto':'smooth'});
-// no celular o dedo já arrasta; aqui o mouse também arrasta, com um pouco de embalo
-let puxa=null;
-rolo.addEventListener('pointerdown',e=>{puxou=false;if(e.pointerType!=='mouse'||e.button)return;puxa={x:e.clientX,s:rolo.scrollLeft,v:0,u:e.clientX}});
-addEventListener('pointermove',e=>{if(!puxa)return;const d=e.clientX-puxa.x;if(!puxou&&Math.abs(d)<5)return;puxou=true;rolo.classList.add('puxando');puxa.v=e.clientX-puxa.u;puxa.u=e.clientX;rolo.scrollLeft=puxa.s-d});
-for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{if(!puxa)return;let v=puxa.v;puxa=null;const solta=()=>{if(puxa)return;v*=.93;rolo.scrollLeft-=v;Math.abs(v)>.6?requestAnimationFrame(solta):rolo.classList.remove('puxando')};solta()});
-rolo.addEventListener('dragstart',e=>e.preventDefault());
-rolo.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.target.closest('.fotograma')?.querySelector('.toca'))rotulo('arraste')});
-rolo.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+// computador: setas dos dois lados, cada uma some quando não há mais nada para aquele lado; no celular é o dedo
+const setas=$$('.seta'),pontas=()=>{const x=rolo.scrollLeft,fim=rolo.scrollWidth-rolo.clientWidth;setas[0].classList.toggle('some',x<8);setas[1].classList.toggle('some',x>fim-8)};
+setas.forEach(b=>b.onclick=()=>anda(+b.dataset.d));
+rolo.addEventListener('scroll',pontas,{passive:true});new ResizeObserver(pontas).observe(rolo);new ResizeObserver(pontas).observe(tira);
 rolo.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();anda(d)}};
 
 /* ---- sala de projeção ---- */

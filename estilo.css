@@ -67,7 +67,7 @@ section{padding:clamp(88px,12vw,180px) var(--m)}
 .cursor svg{position:absolute;inset:-28px;width:148px;height:148px;fill:#fff}
 .cursor span{position:relative}
 .cursor.on{opacity:1}
-@media(hover:hover){.item.video{cursor:none}.rolo,.fotograma{cursor:none}.toca{opacity:0}}
+@media(hover:hover){.item.video{cursor:none}.fotograma:has(.toca){cursor:none}.toca{opacity:0}}
 .toca{position:absolute;z-index:2;right:12px;top:12px;width:38px;height:38px;padding:8px;border-radius:50%;background:#000a;fill:#fff}
 .quadro>.toca{inset:12px 12px auto auto;width:38px;height:38px}
 
@@ -84,7 +84,14 @@ section{padding:clamp(88px,12vw,180px) var(--m)}
 .tira{flex:none;display:flex;gap:14px;position:relative}
 .tira::before,.tira::after{content:"";position:absolute;left:calc(var(--m)*-1);right:calc(var(--m)*-1);height:14px;background:repeating-linear-gradient(90deg,#f0f1ed 0 20px,#0000 20px 38px);opacity:.9}
 .tira::before{top:-27px}.tira::after{bottom:-27px}
-.rolo.puxando{scroll-snap-type:none}.rolo.puxando *{pointer-events:none}.rolo{user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
+.esteira{position:relative}
+.seta{display:none}
+@media(hover:hover){.seta{display:grid;place-items:center;position:absolute;z-index:3;top:50%;width:68px;height:68px;margin-top:-34px;border-radius:50%;background:#fff;color:#000;box-shadow:0 2px 22px #0007;transition:opacity .25s,visibility .25s,transform .25s}
+.seta:hover{transform:scale(1.08)}.seta:focus-visible{outline:3px solid #000;outline-offset:-7px}
+.seta svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.8}
+.seta.volta{left:clamp(14px,2vw,30px)}.seta.segue{right:clamp(14px,2vw,30px)}
+.seta.some{opacity:0;visibility:hidden}}
+.rolo{user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
 .fotograma img{-webkit-user-drag:none}
 .fotograma{touch-action:pan-x pan-y;flex:none;height:var(--h);aspect-ratio:var(--a);scroll-snap-align:start;position:relative;overflow:hidden;background:#222;text-align:left}
 .fotograma img,.fotograma video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
