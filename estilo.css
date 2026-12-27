@@ -45,7 +45,7 @@ h2{font:italic 400 clamp(60px,10vw,150px)/1.02 var(--display);letter-spacing:0}
 @media(hover:hover){.lente video{will-change:transform}}
 .lente::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--v,0)}
 .lente::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#000b,#0000)}
-.visao{position:absolute;z-index:2;inset:auto var(--m) clamp(40px,9vh,96px);color:var(--papel);font:italic 400 clamp(50px,8.4vw,132px)/1.04 var(--display);letter-spacing:0;max-width:9em;text-wrap:balance;opacity:0}
+.visao{position:absolute;z-index:2;inset:auto var(--m) clamp(40px,9vh,96px);color:var(--papel);font:italic 400 clamp(50px,8.4vw,132px)/1.04 var(--display);letter-spacing:0;max-width:9.8em;padding:.25em .4em .35em;margin:0 -.4em -.35em;text-wrap:balance;opacity:0} /* folga em volta: o iPhone apara a cauda do f se ela passar da caixa */
 .abrir{position:absolute;z-index:3;border-radius:50%}
 .abrir span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px;color:var(--papel)}
 
