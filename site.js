@@ -37,10 +37,23 @@ $('.cursor path').setAttribute('d',estrela(.5,.5,1));
 const ab=$('.abertura'),lente=$('.lente'),filme=$('.lente video'),visao=$('.visao'),abrir=$('.abrir'),menu=$('.menu');
 const mistura=(a,b,t)=>a+(b-a)*t,trava=v=>Math.min(1,Math.max(0,v));
 let retrato=null,suave=null;
+/* o vídeo da abertura toca sozinho; se o iPhone recusar (modo Pouca Energia), as cenas passam em fotos e o vídeo entra no primeiro toque */
+filme.muted=filme.defaultMuted=true;filme.playsInline=true;filme.vista=true;
+const reserva=document.createElement('div');reserva.className='reserva';filme.after(reserva);let troca=0;
+const soltaReserva=()=>{clearInterval(troca);troca=0;reserva.replaceChildren()};
+const usaReserva=()=>{if(troca||!filme.vista)return;let i=0;const poe=()=>{const m=new Image;m.alt='';m.src=`${reserva.nome}-${i}.webp`;i=(i+1)%7;
+  m.decode().then(()=>{if(!troca)return;reserva.append(m);m.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease'}).finished.then(()=>{while(reserva.firstChild&&reserva.firstChild!==m)reserva.firstChild.remove()}).catch(()=>{})}).catch(()=>{})};
+ troca=setInterval(poe,2000);poe()};
+const toca=()=>{if(!filme.vista||document.hidden)return;filme.play().catch(e=>{if(e.name==='NotAllowedError')usaReserva()})};
+filme.addEventListener('timeupdate',()=>{if(troca&&!filme.paused&&filme.currentTime>.1)soltaReserva()});
+for(const e of ['loadeddata','canplay'])filme.addEventListener(e,()=>{if(filme.paused)toca()});
+for(const e of ['touchend','click','keydown'])addEventListener(e,()=>{if(filme.paused)toca()},{passive:true});
+addEventListener('pageshow',()=>toca());document.addEventListener('visibilitychange',()=>toca());
+setInterval(()=>{if(filme.vista&&!document.hidden&&filme.paused&&!troca)toca()},2500);
 const menorSuave=(a,b)=>1.1*Math.pow(Math.pow(a,-8)+Math.pow(b,-8),-1/8); // o menor dos dois, sem quina no movimento
 const cena=()=>{
  const w=innerWidth,h=$('.palco').clientHeight,ret=w<h;
- if(ret!==retrato){retrato=ret;const n=ret?'video/abertura-celular':'video/abertura';filme.poster=n+'.jpg';filme.src=n+'.mp4';filme.play().catch(()=>{})}
+ if(ret!==retrato){retrato=ret;const n=ret?'video/abertura-celular':'video/abertura';reserva.nome=n;soltaReserva();filme.poster=n+'.jpg';filme.src=n+'.mp4';toca()}
  if(suave===null||calmo||Math.abs(scrollY-suave)>h*3)suave=scrollY;suave+=(scrollY-suave)*(mouse?.16:.35);if(Math.abs(scrollY-suave)<.5)suave=scrollY;else pede();
  const y=scrollY,p=trava(suave/((ab.offsetHeight-h)*.7)),e=p*p*(3-2*p);
  const nome=$('.nome').getBoundingClientRect(),s0=nome.width*(ret?.32:.26);
@@ -49,8 +62,10 @@ const cena=()=>{
  lente.style.clipPath=p>=1?'none':`path("${estrela(cx,cy,s)}")`;
  // o vídeo cresce junto: começa pequeno dentro da estrela e termina cobrindo a tela
  const r=ret?9/16:16/9,nw=menorSuave(s,2*Math.max(cx,w-cx)),nh=menorSuave(s,2*Math.max(cy,h-cy)),vh=Math.max(nh,nw/r),vw=vh*r;
- const B=Math.ceil(Math.max(w,h*r));if(filme.base!==B){filme.base=B;filme.style.width=B+'px';filme.style.height=B/r+'px'}
- filme.style.transform=mouse?`translate(${cx-vw/2}px,${cy-vh/2}px) scale(${vw/B})`:`translate(${(w-B)/2}px,${(h-B/r)/2}px)`; // no celular o vídeo fica parado e só a estrela abre: mais leve
+ const B=Math.ceil(Math.max(w,h*r)),A=B/r;if(filme.base!==B){filme.base=B;for(const m of [filme,reserva]){m.style.width=B+'px';m.style.height=A+'px'}}
+ // no celular o vídeo não muda de tamanho (mais leve): o meio dele começa atrás da estrela e volta ao lugar enquanto ela abre
+ const dx=Math.min(cx-w/2,Math.max(0,cx-s/2)+(B-w)/2),dy=Math.min(cy-h/2,Math.max(0,cy-s/2)+(A-h)/2);
+ filme.style.transform=reserva.style.transform=mouse?`translate(${cx-vw/2}px,${cy-vh/2}px) scale(${vw/B})`:`translate(${(w-B)/2+dx}px,${(h-A)/2+dy}px)`;
  const t=trava((p-.62)/.24);
  // nome e textos saem antes de a estrela passar por cima; a foto escurece junto
  const some=1-trava(p/.22);$('.nome').style.opacity=$('.oficio').style.opacity=some;$('.capa').style.setProperty('--escuro',trava(p/.5)*.6);
@@ -83,7 +98,7 @@ addEventListener('wheel',e=>{if(guia&&Math.sign(e.deltaY)!==rumo&&Math.abs(e.del
 addEventListener('keydown',paraGuia);
 abrir.onclick=()=>{rumo=1;entraFrase()};
 $$('.menu a,.pedir').forEach(a=>a.addEventListener('click',()=>{paraGuia();clearTimeout(espera);rumo=0}));
-new IntersectionObserver(([e])=>e.isIntersecting?filme.play().catch(()=>{}):filme.pause()).observe(ab);
+new IntersectionObserver(([e])=>{filme.vista=e.isIntersecting;filme.vista?toca():filme.pause()}).observe(ab);
 
 /* ---- mural justificado: linhas sempre completas, sem buracos ---- */
 const arruma=(cx,itens,ideal,leg,linhas)=>{
