@@ -113,9 +113,9 @@ const mural=$('#mural'),muralReels=$('#reels'),retratos=$('#retratos');let filtr
 const TOCA='<svg class="toca" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const cria=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e};
 const nomeTipo={aftermovie:'Aftermovie',stories:'Stories',reels:'Reels'};
-for(const o of VIDEOS){o.el=cria('button','item video',`<span class="quadro" data-f="${o.id}"><img src="previa/${o.id}.jpg" alt="" loading="lazy">${TOCA}</span><span class="leg"><b>${o.nome}</b><i>${o.extra||nomeTipo[o.tipo]}</i></span>`);
+for(const o of VIDEOS){o.el=cria('button','item video',`<span class="quadro" data-f="${o.id}"><img src="previa/${o.id}.jpg?v=ca19dbac" alt="" loading="lazy">${TOCA}</span><span class="leg"><b>${o.nome}</b><i>${o.extra||nomeTipo[o.tipo]}</i></span>`);
  o.el.setAttribute('aria-label',`Assistir: ${nomeTipo[o.tipo]} para ${o.nome} ${o.extra}`);const reel=o.tipo==='reels';o.el.onclick=()=>abre(reel?REELS.filter(vale):visiveis(),o);(reel?muralReels:mural).append(o.el)}
-const criaFoto=o=>{const u=o.src||`img/${o.id}-p.webp`;o.el=cria('button','item foto',`<span class="quadro" data-f="${o.id}"><img class="pb" src="${u}" alt="Retrato" loading="lazy"></span>`);
+const criaFoto=o=>{const u=o.src||`img/${o.id}-p.webp?v=3da98eef`;o.el=cria('button','item foto',`<span class="quadro" data-f="${o.id}"><img class="pb" src="${u}" alt="Retrato" loading="lazy"></span>`);
  o.el.onclick=()=>abre(FOTOS.filter(vale),o);retratos.append(o.el);};
 const vale=()=>true;
 const visiveis=()=>CORPORATIVOS.filter(o=>vale(o)&&(filtro==='tudo'||o.tipo===filtro));
@@ -139,7 +139,7 @@ luz.onclick=()=>{const on=sf.classList.toggle('aceso');luz.setAttribute('aria-pr
 
 /* ---- rolo de casamentos ---- */
 const tira=$('.tira'),rolo=$('.rolo');
-const criaCasamento=o=>{const el=cria('button','fotograma',`<img src="${o.video||o.gif?`previa/${o.id}.jpg`:o.src||`img/${o.id}-p.webp`}" alt="${o.nome||'Noivos no ensaio de casamento'}" loading="lazy">`+(o.video?`<span>${o.nome}</span>`:'')+(o.video||o.gif?TOCA:''));
+const criaCasamento=o=>{const el=cria('button','fotograma',`<img src="${o.video||o.gif?`previa/${o.id}.jpg?v=ca19dbac`:o.src||`img/${o.id}-p.webp?v=3da98eef`}" alt="${o.nome||'Noivos no ensaio de casamento'}" loading="lazy">`+(o.video?`<span>${o.nome}</span>`:'')+(o.video||o.gif?TOCA:''));
  el.dataset.f=o.id;el.style.setProperty('--a',o.a);tira.append(el);o.el=el;el.onclick=()=>abre(CASAMENTOS,o);
  if(o.video||o.gif)liga(el,el,o.id);el.draggable=false;};CASAMENTOS.forEach(criaCasamento);
 const anda=d=>rolo.scrollBy({left:d*rolo.clientWidth*.6,behavior:calmo?'auto':'smooth'});
@@ -152,7 +152,7 @@ rolo.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDef
 /* ---- sala de projeção ---- */
 const sala=$('dialog'),tela=$('.tela');let lista=[],k=0;
 const mostra=()=>{const o=lista[k];tela.replaceChildren();let m;
- if(o.video||o.gif){m=document.createElement('video');Object.assign(m,{controls:!o.gif,loop:!!o.gif,muted:!!o.gif,playsInline:true,src:o.gif?`previa/${o.id}.mp4`:`video/${o.id}.mp4`});if(o.video)m.poster=`previa/${o.id}.jpg`}
+ if(o.video||o.gif){m=document.createElement('video');Object.assign(m,{controls:!o.gif,loop:!!o.gif,muted:!!o.gif,playsInline:true,src:o.gif?`previa/${o.id}.mp4`:`video/${o.id}.mp4`});if(o.video)m.poster=`previa/${o.id}.jpg?v=ca19dbac`}
  else{m=new Image;m.src=o.src||`img/${o.id}.webp`;m.alt=o.nome||'Fotografia de Manoella Marcondes'}
  tela.append(m);m.play?.().catch(()=>{});$('.sala-pe p').textContent=[o.nome,o.extra].filter(Boolean).join(', ')};
 const abre=(l,o)=>{lista=l;k=l.indexOf(o);cur.classList.remove('on');sala.showModal();document.documentElement.style.overflow='hidden';mostra()};
