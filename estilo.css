@@ -70,7 +70,7 @@ section{padding:clamp(88px,12vw,180px) var(--m)}
 .cursor.on{opacity:1}
 @media(hover:hover){.item.video{cursor:none}.fotograma:has(.toca){cursor:none}.toca{opacity:0}}
 .toca{position:absolute;z-index:2;right:12px;top:12px;width:38px;height:38px;padding:8px;border-radius:50%;background:#21211bb3;fill:var(--papel)}
-.quadro>.toca{inset:12px 12px auto auto;width:38px;height:38px}
+.quadro>.toca{inset:auto 12px 12px auto;width:38px;height:38px}
 
 /* casamentos */
 .noite{background:var(--revelacao);color:var(--papel)}
@@ -235,7 +235,7 @@ footer{margin-top:-1px;position:relative}
  .topo{gap:12px;margin-bottom:22px}.topo h2+p{margin-top:10px}
  .filtros button{font-size:16px;padding:8px 0}
  .leg{padding-top:8px;font-size:13.5px;line-height:1.35;gap:1px 8px}
- .quadro>.toca{inset:7px 7px auto auto;width:28px;height:28px;padding:6px}
+ .quadro>.toca{inset:auto 7px 7px auto;width:28px;height:28px;padding:6px}
 
  .sobre{grid-template-columns:minmax(0,1fr);padding-top:88px}
  .sobre .ola{margin:0 0 32px}.assina{width:100%;margin-top:-5px}
@@ -322,3 +322,6 @@ section{padding-top:clamp(62px,8.2vw,124px);padding-bottom:clamp(72px,9.6vw,144p
  .filme35{--q:84vw;--furo:15px}.q35{padding:50px 8px;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto}.foto35{border-radius:5px 0 0 5px}
  .fala35{padding:14px 24px;justify-content:center;border-radius:0 5px 5px 0}.q35 blockquote{font-size:20px;line-height:1.25;margin-bottom:10px}.q35 figcaption{margin-top:0}
 }
+
+/* ---- fotos e vídeos protegidos: sem segurar para salvar, sem arrastar ---- */
+img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}

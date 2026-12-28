@@ -231,3 +231,11 @@ const olha=()=>{const fora=abre.getBoundingClientRect().bottom<innerHeight*.5;
  document.body.classList.toggle('passou-capa',fora);
  pedir.classList.toggle('on',fora&&orca.getBoundingClientRect().top>innerHeight*.75)};
 addEventListener('scroll',olha,{passive:true});addEventListener('resize',olha);olha()}
+
+/* ---- fotos e vídeos protegidos: sem botão direito, sem arrastar, sem "baixar" no player ---- */
+{const midia=e=>document.elementsFromPoint(e.clientX,e.clientY).some(x=>x.matches('img,video'));
+ addEventListener('contextmenu',e=>{if(e.target.matches?.('img,video')||midia(e))e.preventDefault()},true);
+ addEventListener('dragstart',e=>{if(e.target.matches?.('img,video')||e.target.querySelector?.('img,video'))e.preventDefault()},true);
+ const tranca=v=>{v.setAttribute('controlslist','nodownload noremoteplayback');v.disablePictureInPicture=true};
+ document.querySelectorAll('video').forEach(tranca);
+ new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches('video'))tranca(n);n.querySelectorAll('video').forEach(tranca)}))).observe(document.body,{childList:true,subtree:true})}
