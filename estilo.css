@@ -158,8 +158,11 @@ section{padding:clamp(88px,12vw,180px) var(--m)}
 fieldset{border:0;margin:0 0 34px;padding:0}
 legend{padding:0;margin-bottom:18px;color:#c9cac4}
 .op{display:flex;flex-wrap:wrap;gap:10px}
-.op button{min-height:50px;padding:0 24px;border:1px solid #ffffff70;border-radius:50px;font-size:17px;transition:background .2s,color .2s}
-.op button:hover{border-color:var(--papel)}
+.op button,.dia{min-height:50px;padding:0 24px;border:1px solid #ffffff70;border-radius:50px;font-size:17px;transition:background .2s,color .2s}
+.op button:hover,.dia:hover{border-color:var(--papel)}
+.dia{position:relative;display:inline-flex;align-items:center;cursor:pointer}.dia.tem{background:var(--papel);color:var(--revelacao);border-color:var(--papel)}
+.dia:focus-within{outline:2px solid var(--papel);outline-offset:4px}
+.dia input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .op [aria-pressed=true]{background:var(--papel);color:var(--revelacao);border-color:var(--papel)}
 .recado{font:italic 400 clamp(33px,3.7vw,56px)/1.24 var(--display);min-height:3.8em}
 .zap svg{width:22px;margin-right:12px}
@@ -223,7 +226,7 @@ dialog::backdrop{background:var(--revelacao)}
  .orca h2{font-size:54px;margin-bottom:.4em}
  .monta{gap:4px}
  fieldset{margin-bottom:22px}legend{margin-bottom:10px;font-size:15px}
- .op{gap:8px}.op button{min-height:44px;padding:0 17px;font-size:15px}
+ .op{gap:8px}.op button,.dia{min-height:44px;padding:0 17px;font-size:15px}
  .recado{display:none}
  .zap{display:flex;justify-content:center;min-height:54px;margin-top:4px;padding:0 20px;font-size:17px}
  footer{flex-wrap:nowrap;align-items:center;gap:20px;padding-bottom:30px}
