@@ -334,3 +334,5 @@ img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-
  .topo h2+p{margin-top:8px}
  .depo h2{margin-bottom:.3em}.orca h2{margin-bottom:.4em}
 }
+
+.fala p{text-wrap:pretty}
