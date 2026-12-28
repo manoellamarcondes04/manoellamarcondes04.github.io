@@ -191,15 +191,15 @@ $('.mais').onclick=e=>{e.target.closest('.noivos').classList.add('inteiro')};
 
 /* ---- orçamento ---- */
 const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
-const dia=$('.dia input'),semData=$('#quando button'),hoje=new Date;
+const dia=$('.dia input'),hoje=new Date;
 dia.min=new Date(hoje-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);dia.max=hoje.getFullYear()+5+'-12-31';
 const dataEscolhida=()=>dia.value&&dia.validity.valid?new Date(dia.value+'T12:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1º '):'';
-const quando=()=>{const d=dataEscolhida();return d?`, no dia ${d}.`:semData.getAttribute('aria-pressed')==='true'?'. Ainda não tenho a data.':'.'};
-const mostraData=()=>{const d=dataEscolhida();$('.dia').classList.toggle('tem',!!d);$('.dia span').textContent=d||'Escolher a data';if(d)semData.setAttribute('aria-pressed',false);recado()};
+const quando=()=>{const d=dataEscolhida();return d?`, no dia ${d}.`:'.'};
+const mostraData=()=>{const d=dataEscolhida();$('.dia').classList.toggle('tem',!!d);$('.dia span').textContent=d||'Escolher a data';recado()};
 dia.oninput=dia.onchange=mostraData;dia.onclick=()=>{try{dia.showPicker()}catch{}};
 const recado=()=>{const v=s=>$$(s+' [aria-pressed=true]').map(b=>b.dataset.v),q=v('#oque'),p=v('#para');
  const t=`Oi, Manoella! Quero um orçamento${q.length?' de '+junta(q):''}${p.length?' para '+p[0]:''}${quando()}`;$('.recado').textContent=t;$('.zap').href='https://wa.me/5541991946939?text='+encodeURIComponent(t)};
-$$('.op button').forEach(b=>{b.setAttribute('aria-pressed',false);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';if(b.parentNode.id==='para')$$('#para button').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',on);if(b===semData&&on){dia.value='';mostraData()}recado()}});
+$$('.op button').forEach(b=>{b.setAttribute('aria-pressed',false);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';if(b.parentNode.id==='para')$$('#para button').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',on);recado()}});
 
 $$('[data-f]').forEach(SITE.quadra);addEventListener('resize',()=>SITE.quadra($('.capa')));
 recado();monta();cena();document.fonts.ready.then(()=>{monta();cena()});
