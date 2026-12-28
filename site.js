@@ -144,7 +144,7 @@ const criaCasamento=o=>{const el=cria('button','fotograma',`<img src="${o.video|
  if(o.video||o.gif)liga(el,el,o.id);el.draggable=false;};CASAMENTOS.forEach(criaCasamento);
 const anda=d=>rolo.scrollBy({left:d*rolo.clientWidth*.6,behavior:calmo?'auto':'smooth'});
 // computador: setas dos dois lados, cada uma some quando não há mais nada para aquele lado; no celular é o dedo
-const setas=$$('.seta'),pontas=()=>{const x=rolo.scrollLeft,fim=rolo.scrollWidth-rolo.clientWidth;setas[0].classList.toggle('some',x<8);setas[1].classList.toggle('some',x>fim-8)};
+const setas=$$('.esteira .seta'),pontas=()=>{const x=rolo.scrollLeft,fim=rolo.scrollWidth-rolo.clientWidth;setas[0].classList.toggle('some',x<8);setas[1].classList.toggle('some',x>fim-8)};
 setas.forEach(b=>b.onclick=()=>anda(+b.dataset.d));
 rolo.addEventListener('scroll',pontas,{passive:true});new ResizeObserver(pontas).observe(rolo);new ResizeObserver(pontas).observe(tira);
 rolo.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();anda(d)}};
@@ -188,6 +188,26 @@ $('.circulos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const
 
 /* ---- celular: depoimento dos noivos abre inteiro no toque ---- */
 $('.mais').onclick=e=>{e.target.closest('.noivos').classList.add('inteiro')};
+
+/* ---- depoimentos: filme 35 mm. Três voltas do mesmo filme, para nunca aparecer a ponta ---- */
+{const caixa=$('.filme35'),fita=$('.tira35'),orig=$$('.q35',fita),N=orig.length;
+orig.forEach((q,k)=>[['n1',k+1],['n2',k+1+'A'],['n3','MANOELLA 400'],['n4','▸ '+(k+1)]].forEach(([c,s])=>{const i=document.createElement('i');i.className=c;i.textContent=s;i.setAttribute('aria-hidden',true);q.append(i)}));
+const copia=()=>orig.map(q=>{const c=q.cloneNode(true);c.setAttribute('aria-hidden',true);$$('[data-t]',c).forEach(x=>x.removeAttribute('data-t'));return c});
+fita.prepend(...copia());fita.append(...copia());
+const qs=$$('.q35',fita);let i=N,parou=calmo,relogio=0,vista=false,sobre=false,x0=null,dx=0;
+const poe=(ja)=>{fita.classList.toggle('ja',!!ja);fita.style.transform=`translateX(calc(var(--q)*${-i} + ${dx}px))`;qs.forEach((q,k)=>q.classList.toggle('vez',k%N===i%N));if(ja){fita.offsetWidth;fita.classList.remove('ja')}};
+const centra=()=>{const n=N+((i%N)+N)%N;if(n!==i){i=n;poe(true)}};
+const vai=d=>{centra();i+=d;dx=0;poe();marca()};
+const marca=()=>{clearTimeout(relogio);if(vista&&!sobre&&!parou&&!document.hidden)relogio=setTimeout(()=>vai(1),3200+$('blockquote',qs[i]).textContent.length*34)};
+fita.addEventListener('transitionend',e=>{if(e.target===fita)centra()});
+$$('.seta',caixa).forEach(b=>b.onclick=()=>{parou=true;vai(+b.dataset.d)});
+caixa.addEventListener('pointerdown',e=>{if(e.target.closest('.seta')||e.button)return;centra();x0=e.clientX;dx=0;clearTimeout(relogio)});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){caixa.classList.add('puxa');poe()}});
+const solta=()=>{if(x0===null)return;x0=null;caixa.classList.remove('puxa');const d=Math.abs(dx)>40?-Math.sign(dx):0;dx=0;if(d){parou=true;i+=d}poe();marca()};
+addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
+caixa.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){sobre=true;marca()}});caixa.addEventListener('pointerleave',()=>{sobre=false;marca()});
+new IntersectionObserver(([e])=>{vista=e.isIntersecting;marca()},{threshold:.4}).observe(caixa);document.addEventListener('visibilitychange',marca);
+poe(true)}
 
 /* ---- orçamento ---- */
 const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);

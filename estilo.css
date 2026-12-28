@@ -145,12 +145,6 @@ section{padding:clamp(88px,12vw,180px) var(--m)}
 #fotos{padding-bottom:0}
 .depo{padding-top:clamp(60px,7vw,104px)}
 .depo h2{margin-bottom:.36em}
-.vozes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.vozes figure{margin:0}
-.vozes [data-f]{aspect-ratio:4/5}
-.vozes img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.vozes blockquote{margin:28px 0 20px;font:italic 400 clamp(25px,2vw,31px)/1.36 var(--display)}
-.vozes figcaption{font-size:15px;color:var(--prata)}
 
 /* orçamento */
 .orca h2{margin-bottom:.5em}
@@ -202,13 +196,10 @@ dialog::backdrop{background:var(--revelacao)}
  .nome{width:calc((100vw - 2*var(--m))/1.32);bottom:18vh}
  .abrir span{font-size:14px;left:auto;right:0;transform:none}
  .oficio{max-width:17em}
- .sobre,.monta,.vozes,.noivos{grid-template-columns:minmax(0,1fr)}
+ .sobre,.monta,.noivos{grid-template-columns:minmax(0,1fr)}
  .noivos blockquote{padding:58px 0 0 26px}.aspas{width:118px;left:-4px}
  .sobre{gap:0;padding-top:88px}.fala{display:contents}.ola{order:-1}.pilha{margin-bottom:26px;padding:26px 34px 10px 4px}
  .redes{flex-direction:column}
- .vozes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scrollbar-width:none}.vozes::-webkit-scrollbar{display:none}
- .vozes figure{flex:0 0 80vw;scroll-snap-align:start}
- .vozes blockquote{margin:22px 0 14px}
  .venn{grid-template-columns:minmax(0,1fr)}.circulos{width:200px}
  .rolo{--h:min(58vh,440px)}
  .cursor{display:none}
@@ -266,9 +257,6 @@ footer{margin-top:-1px;position:relative}
 
  .luz{margin-top:18px}
  
- .vozes{display:flex;gap:26px;padding-bottom:4px}
- .vozes figure{flex:0 0 66vw;display:block}
- .vozes blockquote{margin:16px 0 0;font-size:21px;line-height:1.27}.vozes figcaption{font-size:14px;margin-top:6px}
 }
 
 /* respiro igual dos dois lados de cada troca de fundo (conferir com medir_espacos.js) */
@@ -303,3 +291,34 @@ section{padding-top:clamp(62px,8.2vw,124px);padding-bottom:clamp(72px,9.6vw,144p
 
 /* as abas são só do computador: no celular (em pé ou deitado) o topo fica limpo */
 @media(hover:none),(max-width:760px){.menu{display:none}section{scroll-margin-top:0}}
+
+/* depoimentos: filme 35 mm, um depoimento por quadro; o filme avança como na câmera */
+.depo{overflow-x:clip}
+.filme35{--q:min(74vw,1060px);--furo:22px;position:relative;margin-inline:calc(var(--m)*-1);background:#141410;color:var(--papel);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.filme35.puxa{cursor:grabbing}
+.tira35{display:flex;width:max-content;margin-left:calc((100% - var(--q))/2);transition:transform 1s cubic-bezier(.65,0,.12,1)}
+.puxa .tira35,.tira35.ja{transition:none}
+.q35{position:relative;flex:none;width:var(--q);margin:0;padding:76px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.q35::before,.q35::after{content:"";position:absolute;left:0;right:0;height:var(--furo);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' preserveAspectRatio='none'%3E%3Crect x='10' y='0' width='20' height='20' rx='4' ry='4' fill='%23E5E5E3'/%3E%3C/svg%3E") 0 0/6.25% 100%}
+.q35::before{top:14px}.q35::after{bottom:14px}
+.foto35{position:relative;aspect-ratio:1.22;overflow:hidden;border-radius:6px 0 0 6px}
+.q35 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.fala35{display:flex;flex-direction:column;justify-content:center;padding:28px clamp(28px,4vw,64px);background:var(--filme);border-radius:0 6px 6px 0}
+.q35 blockquote{margin:0 0 22px;font:italic 400 clamp(25px,2.35vw,36px)/1.32 var(--display)}
+.q35 figcaption{font-size:16px;color:#c9cac4}
+.q35 i{position:absolute;font:500 12px/1 var(--texto);letter-spacing:.06em;color:#c9cac4;opacity:.75}
+.q35 .n1{left:16px;top:50px}.q35 .n2{left:50%;top:50px}.q35 .n3{left:16px;bottom:50px}.q35 .n4{left:50%;bottom:50px}
+.foto35,.fala35{transition:opacity .8s}.q35:not(.vez) .foto35,.q35:not(.vez) .fala35{opacity:.38}
+@media(max-width:760px){
+ .filme35{--q:80vw;--furo:15px}
+ .q35{padding:54px 6px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .q35::before,.q35::after{background-size:12.5% 100%}.q35::before{top:10px}.q35::after{bottom:10px}
+ .foto35{border-radius:5px 5px 0 0}
+ .fala35{padding:20px 18px 22px;border-radius:0 0 5px 5px;justify-content:flex-start}
+ .q35 blockquote{font-size:22px;line-height:1.28;margin-bottom:14px}.q35 figcaption{font-size:14px;margin-top:auto}
+ .q35 i{font-size:10px}.q35 .n1,.q35 .n2{top:35px}.q35 .n3,.q35 .n4{bottom:35px}.q35 .n1,.q35 .n3{left:10px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .filme35{--q:84vw;--furo:15px}.q35{padding:50px 8px;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto}.foto35{border-radius:5px 0 0 5px}
+ .fala35{padding:14px 24px;justify-content:center;border-radius:0 5px 5px 0}.q35 blockquote{font-size:20px;line-height:1.25;margin-bottom:10px}.q35 figcaption{margin-top:0}
+}
