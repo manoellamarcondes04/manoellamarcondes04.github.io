@@ -11,7 +11,7 @@ const VIDEOS=[ // arquivo, cliente, tipo, detalhe, proporção
  ['poker-night','Masterboard','aftermovie','Poker Night',H],['capital-concreto','Masterboard','aftermovie','Capital Concreto',H]
 ].map(([id,nome,tipo,extra,a])=>({id,nome,tipo,extra,a,video:1}));
 const CORPORATIVOS=VIDEOS.filter(o=>o.tipo!=='reels'),REELS=VIDEOS.filter(o=>o.tipo==='reels');
-const FOTOS=[['retrato-04',.714],['retrato-02',.714],['retrato-06',.714],['retrato-12',.8],['retrato-07',.75],['retrato-11',.563],['retrato-01',.714],['retrato-05',.714],['retrato-10',.714]].map(([id,a])=>({id,a,nome:''}));
+const FOTOS=[['retrato-04',.714],['retrato-02',.714],['retrato-06',.714],['retrato-13',.714],['retrato-12',.8],['retrato-07',.75],['retrato-11',.563],['retrato-01',.714],['retrato-05',.714],['retrato-10',.714]].map(([id,a])=>({id,a,nome:''}));
 const CASAMENTOS=[
  {id:'casamento-tg',a:V,video:1,nome:'Aftermovie do casamento de Thais e Guilherme'},{id:'noivos-sofa',a:1.5},{id:'noivos-pb',a:.66},
  {id:'noiva-escada',a:2/3,gif:1},{id:'noivos-dupla',a:2/3},
